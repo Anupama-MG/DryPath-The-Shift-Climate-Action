@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F9FB;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth animated raindrops for the Rain Conditions page */
+@keyframes rainfall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-16px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+.raindrop-streak {
+  animation-name: rainfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Concentric water ripple animation inside the SVG underpass */
+@keyframes waterRipple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.svg-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waterRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.svg-ripple-delayed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waterRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raindrop-streak,
+  .svg-ripple,
+  .svg-ripple-delayed {
+    animation: none !important;
+  }
+}

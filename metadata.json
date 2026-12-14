@@ -1,0 +1,8 @@
+{
+  "name": "DryPath — Rain-Safe Walking Route Planner",
+  "description": "Compare walking routes after heavy rain using simulated flood reports, clear route recommendations, an illustrated SVG map, and rain condition tools. Built for Code the Shift (SDG 13: Climate Action).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
